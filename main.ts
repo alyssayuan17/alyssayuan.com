@@ -1,5 +1,3 @@
-import resumeUrl from './resume.pdf?url';
-
 type Project = Readonly<{
   name: string;
   url: `https://${string}`;
@@ -91,6 +89,3 @@ function renderList<T>(
 
 renderList('project-list', projects, renderProject);
 renderList('experience-list', experience, renderExperience);
-
-const resumeLink = document.querySelector<HTMLAnchorElement>('a.resume');
-if (resumeLink) resumeLink.href = resumeUrl;
