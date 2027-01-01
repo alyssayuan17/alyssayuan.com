@@ -149,3 +149,92 @@ document.addEventListener('pointermove', panGradient);
 document.documentElement.addEventListener('pointerleave', resetGradient);
 window.addEventListener('blur', resetGradient);
 followPointer.addEventListener('change', resetGradient);
+
+const panel = document.querySelector<HTMLElement>('.frame')!;
+const desktop = matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine)');
+const inset = 10;
+
+let returnAnimation: Animation | undefined;
+
+function resetPanel() {
+  returnAnimation?.cancel();
+  panel.classList.remove('adjusted');
+  for (const key of ['width', 'height', 'left', 'top']) panel.style.removeProperty(key);
+}
+
+function returnToCenter() {
+  if (!panel.classList.contains('adjusted')) return;
+  const from = panel.getBoundingClientRect();
+  resetPanel();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Animate from the previous bounds after restoring the natural layout.
+  const to = panel.getBoundingClientRect();
+  const x = from.left - to.left + (from.width - to.width) / 2;
+  const y = from.top - to.top + (from.height - to.height) / 2;
+  returnAnimation = panel.animate([
+    { transform: `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+    { transform: 'none' },
+  ], { duration: 650, easing: 'cubic-bezier(.22, 1.28, .34, 1)' });
+}
+
+function adjustPanel(rect: DOMRect, dx: number, dy: number, resize: boolean) {
+  const right = innerWidth - inset;
+  const bottom = innerHeight - 36;
+  const width = resize ? Math.min(right - rect.x, Math.max(520, rect.width + dx)) : rect.width;
+  const height = resize ? Math.min(bottom - rect.y, Math.max(360, rect.height + dy)) : rect.height;
+  const left = resize ? rect.x : Math.max(inset, Math.min(right - width, rect.x + dx));
+  const top = resize ? rect.y : Math.max(36, Math.min(bottom - height, rect.y + dy));
+  panel.classList.add('adjusted');
+  Object.assign(panel.style, {
+    left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px',
+  });
+}
+
+document.addEventListener('dblclick', event => {
+  if (!desktop.matches) return;
+  returnToCenter();
+});
+
+for (const control of panel.querySelectorAll<HTMLButtonElement>('.frame-control')) {
+  const resize = control.classList.contains('resize');
+  control.onpointerdown = start => {
+    if (start.button !== 0 || !start.isPrimary) return;
+    panel.getAnimations().forEach(animation => animation.finish());
+    const rect = panel.getBoundingClientRect();
+    let dragging = false;
+    control.setPointerCapture(start.pointerId);
+    control.onpointermove = event => {
+      if (event.pointerId !== start.pointerId || !desktop.matches || !(event.buttons & 1)) return;
+      const dx = event.clientX - start.clientX;
+      const dy = event.clientY - start.clientY;
+      if (!dragging && Math.hypot(dx, dy) < 4) return;
+      dragging = true;
+      adjustPanel(rect, dx, dy, resize);
+    };
+    control.onlostpointercapture = () => { control.onpointermove = null; };
+  };
+  control.onkeydown = event => {
+    if (['Enter', 'Escape', ' '].includes(event.key)) {
+      event.preventDefault();
+      returnToCenter();
+      return;
+    }
+    const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
+    const dy = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp');
+    if (!dx && !dy) return;
+    event.preventDefault();
+    returnAnimation?.cancel();
+    adjustPanel(panel.getBoundingClientRect(), dx * 12, dy * 12, resize);
+  };
+}
+window.addEventListener('resize', resetPanel);
+desktop.addEventListener('change', resetPanel);
+
+const mobileLayout = matchMedia('(max-width: 700px)');
+const contactLinks = document.querySelector<HTMLElement>('.bottom .links')!;
+function placeContactLinks() {
+  document.querySelector(mobileLayout.matches ? '.hero' : '.bottom')!.append(contactLinks);
+}
+mobileLayout.addEventListener('change', placeContactLinks);
+placeContactLinks();
