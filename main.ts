@@ -7,6 +7,7 @@ type Project = Readonly<{
 
 type Experience = Readonly<{
   company: string;
+  url?: `https://${string}`;
   period: string;
   logo: string;
   jobTitle: string;
@@ -16,19 +17,19 @@ type Experience = Readonly<{
 const projects = [
   {
     name: 'YourCall',
-    url: 'https://github.com/reneeyyx/YourCall',
+    url: 'https://devpost.com/software/yourcall-0epzc4',
     description: 'iMessage-based procurement assistant',
     award: 'hack the north 2026 winner',
   },
   {
     name: 'Synthframe',
-    url: 'https://github.com/alyssayuan17/synthframe',
+    url: 'https://devpost.com/software/synthframe-3c9qkb',
     description: 'Sketches to editable wireframes',
     award: 'mchacks 2026 winner',
   },
   {
     name: 'medisyn',
-    url: 'https://github.com/hallechan/medisyn',
+    url: 'https://devpost.com/software/medisyn',
     description: 'Personalized symptom assessment',
     award: 'technova 2025 winner',
   },
@@ -44,17 +45,19 @@ const experience = [
   },
   {
     company: 'Scotiabank',
+    url: 'https://www.scotiabank.com/ca/en/personal/bank-your-way/app-and-online/online-banking.html',
     logo: new URL('./logos/scotia.ico', import.meta.url).href,
     period: 'may - aug 2026',
     jobTitle: 'Software Engineering Intern',
     team: 'scotiaonline digital banking modernization',
   },
   {
-    company: 'WAT.ai',
+    company: 'PianoFi',
+    url: 'https://www.pianofi.ca/',
     logo: new URL('./logos/watai.png', import.meta.url).href,
     period: 'sep 2025 - apr 2026',
     jobTitle: 'Machine Learning Engineer',
-    team: 'pianofi · ai-powered transcription',
+    team: 'wat.ai · ai-powered piano transcription',
   },
 ] satisfies readonly Experience[];
 
@@ -81,19 +84,25 @@ function entry(title: HTMLElement, description: string, logo: string): HTMLLIEle
 
 const projectStar = new URL("./logos/star.svg", import.meta.url).href;
 
-function renderProject(project: Project): HTMLLIElement {
-  const link = element('a', { text: `${project.name} ` });
-  link.href = project.url;
+function externalLink(name: string, url: string): HTMLAnchorElement {
+  const link = element('a', { text: `${name} ` });
+  link.href = url;
   const arrow = element('span', { className: 'arrow', text: '↗' });
   arrow.setAttribute('aria-hidden', 'true');
   link.append(arrow);
+  return link;
+}
+
+function renderProject(project: Project): HTMLLIElement {
+  const link = externalLink(project.name, project.url);
   const item = entry(link, project.description, projectStar);
   if (project.award) item.append(element('p', { text: project.award }));
   return item;
 }
 
 function renderExperience(role: Experience): HTMLLIElement {
-  const title = element('span', { text: `${role.company} ` });
+  const title = element('span');
+  title.append(role.url ? externalLink(role.company, role.url) : role.company, ' ');
   title.append(element('span', { className: 'time', text: role.period }));
   const item = entry(title, role.jobTitle, role.logo);
   item.append(element('p', { className: 'team', text: role.team }));
