@@ -124,3 +124,23 @@ function renderList<T>(
 
 renderList('project-list', projects, renderProject);
 renderList('experience-list', experience, renderExperience);
+
+const followPointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function panGradient(event: PointerEvent) {
+  if (!followPointer.matches || event.pointerType === 'touch') return;
+  const x = event.clientX / window.innerWidth - 0.5;
+  const y = event.clientY / window.innerHeight - 0.5;
+  document.body.style.setProperty('--gradient-x', `${64 + x * 70}%`);
+  document.body.style.setProperty('--gradient-y', `${20 + y * 60}%`);
+}
+
+function resetGradient() {
+  document.body.style.removeProperty('--gradient-x');
+  document.body.style.removeProperty('--gradient-y');
+}
+
+document.addEventListener('pointermove', panGradient);
+document.documentElement.addEventListener('pointerleave', resetGradient);
+window.addEventListener('blur', resetGradient);
+followPointer.addEventListener('change', resetGradient);
