@@ -106,7 +106,7 @@ function renderProject(project: Project): HTMLLIElement {
 }
 
 function renderExperience(role: Experience): HTMLLIElement {
-  const title = element('span');
+  const title = element('span', { className: 'role-heading' });
   title.append(role.url ? externalLink(role.company, role.url) : role.company, ' ');
   title.append(element('span', { className: 'time', text: role.period }));
   const item = entry(title, role.jobTitle, role.logo);
