@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="white" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <path d="M18 15 L26 49 L31 34.5 L46 36 Z" fill="white" stroke="#151515" stroke-width="1.5" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M19 16.5 L31 34.5" stroke="#888" stroke-width="1.2"/>
+</svg>
