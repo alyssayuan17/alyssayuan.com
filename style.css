@@ -28,7 +28,6 @@
 .yourcall .entry-icon { background: #000; }
 .yourcall .entry-icon img { filter: contrast(1.09); }
 #experience-list h3 + p { color: #e2e2e2; font-weight: 550; }
-#experience-list .team { font-size: 11px; }
 
 .email { position: relative; }
 .email .address {
