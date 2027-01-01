@@ -49,7 +49,7 @@ const experience = [
     logo: new URL('./logos/td.ico', import.meta.url).href,
     period: 'jan - apr 2027',
     jobTitle: 'Software Engineering Intern',
-    team: 'insurance & mortgage digital tools',
+    team: 'insurance & mortgage public tools',
   },
   {
     company: 'Scotiabank',
