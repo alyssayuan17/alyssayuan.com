@@ -23,8 +23,10 @@
 }
 
 .entry h3 { display: flex; align-items: center; gap: 6px; }
-.entry h3 img { width: 18px; height: 18px; flex: none; object-fit: contain; border-radius: 3px; }
-#experience-list h3 img { width: 28px; height: 28px; padding: 3px; border-radius: 9px; }
+.entry-icon { display: flex; flex: none; margin: 3px; border-radius: 6px; }
+.entry-icon img { width: 22px; height: 22px; object-fit: contain; border-radius: inherit; }
+.yourcall .entry-icon { background: #000; }
+.yourcall .entry-icon img { filter: contrast(1.09); }
 #experience-list h3 + p { color: #e2e2e2; font-weight: 550; }
 #experience-list .team { font-size: 11px; }
 

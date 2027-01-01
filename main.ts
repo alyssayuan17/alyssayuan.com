@@ -1,5 +1,6 @@
 type Project = Readonly<{
   name: string;
+  logo: string;
   url: `https://${string}`;
   description: string;
   award?: string;
@@ -17,18 +18,21 @@ type Experience = Readonly<{
 const projects = [
   {
     name: 'YourCall',
+    logo: new URL('./logos/yourcall.png', import.meta.url).href,
     url: 'https://devpost.com/software/yourcall-0epzc4',
     description: 'iMessage-based procurement assistant',
     award: 'hack the north 2026 winner',
   },
   {
     name: 'Synthframe',
+    logo: new URL('./logos/synthframe.svg', import.meta.url).href,
     url: 'https://devpost.com/software/synthframe-3c9qkb',
     description: 'Sketches to editable wireframes',
     award: 'mchacks 2026 winner',
   },
   {
     name: 'medisyn',
+    logo: new URL('./logos/medisyn.png', import.meta.url).href,
     url: 'https://devpost.com/software/medisyn',
     description: 'Personalized symptom assessment',
     award: 'technova 2025 winner',
@@ -77,12 +81,12 @@ function entry(title: HTMLElement, description: string, logo: string): HTMLLIEle
   const icon = element('img');
   icon.src = logo;
   icon.alt = '';
-  heading.append(icon, title);
+  const frame = element('span', { className: 'entry-icon' });
+  frame.append(icon);
+  heading.append(frame, title);
   item.append(heading, element('p', { text: description }));
   return item;
 }
-
-const projectStar = new URL("./logos/star.svg", import.meta.url).href;
 
 function externalLink(name: string, url: string): HTMLAnchorElement {
   const link = element('a', { text: `${name} ` });
@@ -95,7 +99,8 @@ function externalLink(name: string, url: string): HTMLAnchorElement {
 
 function renderProject(project: Project): HTMLLIElement {
   const link = externalLink(project.name, project.url);
-  const item = entry(link, project.description, projectStar);
+  const item = entry(link, project.description, project.logo);
+  if (project.name === 'YourCall') item.classList.add('yourcall');
   if (project.award) item.append(element('p', { text: project.award }));
   return item;
 }
