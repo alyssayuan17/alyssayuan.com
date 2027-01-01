@@ -1,5 +1,6 @@
 type Project = Readonly<{
   name: string;
+  date: string;
   logo: string;
   url: `https://${string}`;
   description: string;
@@ -18,6 +19,7 @@ type Experience = Readonly<{
 const projects = [
   {
     name: 'YourCall',
+    date: 'sep 2026',
     logo: new URL('./logos/yourcall.png', import.meta.url).href,
     url: 'https://devpost.com/software/yourcall-0epzc4',
     description: 'iMessage-based procurement assistant',
@@ -25,6 +27,7 @@ const projects = [
   },
   {
     name: 'Synthframe',
+    date: 'jan 2026',
     logo: new URL('./logos/synthframe.svg', import.meta.url).href,
     url: 'https://devpost.com/software/synthframe-3c9qkb',
     description: 'Sketches to editable wireframes',
@@ -32,6 +35,7 @@ const projects = [
   },
   {
     name: 'medisyn',
+    date: 'sep 2025',
     logo: new URL('./logos/medisyn.png', import.meta.url).href,
     url: 'https://devpost.com/software/medisyn',
     description: 'Personalized symptom assessment',
@@ -98,8 +102,9 @@ function externalLink(name: string, url: string): HTMLAnchorElement {
 }
 
 function renderProject(project: Project): HTMLLIElement {
-  const link = externalLink(project.name, project.url);
-  const item = entry(link, project.description, project.logo);
+  const title = element('span', { className: 'role-heading' });
+  title.append(externalLink(project.name, project.url), element('span', { className: 'time', text: project.date }));
+  const item = entry(title, project.description, project.logo);
   if (project.name === 'YourCall') item.classList.add('yourcall');
   if (project.award) item.append(element('p', { text: project.award }));
   return item;
